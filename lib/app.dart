@@ -6,15 +6,15 @@ import 'features/todos/presentation/screens/todo_home_page.dart';
 import 'injection_container.dart' as di;
 
 class NityaKaryaApp extends StatelessWidget {
-  NityaKaryaApp({super.key});
-
-  final bloc = di.sl<TodoListBloc>();
+  const NityaKaryaApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (_) => bloc..add(const TodoListStarted())),
+        BlocProvider(
+          create: (_) => di.sl<TodoListBloc>()..add(const TodoListStarted()),
+        ),
       ],
       child: MaterialApp(
         title: "NityaKarya",
